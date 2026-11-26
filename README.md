@@ -15,12 +15,18 @@ In **Auto**, the page uses on-device AI if it is already installed, otherwise cl
 ## Files
 
 - `index.html`: the whole web page
-- `worker.js`: the Cloudflare Worker that keeps the Gemini API key secret
+- `worker.js`: the Cloudflare Worker that keeps the Gemini API key secret (do not need to be in the repo, but it is safe to keep: it has no key in it)
+- `assets/frog/`: Frog Baby character images used around the page
+- `assets/fonts/`: Fredoka and Nunito fonts, self-hosted
+- `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: browser tab icon, phone home-screen icon
+- `og-image.png`: the preview image shown when the link is shared (1200 x 630)
+
+The share preview and canonical link point to `https://hyeonhoyu.github.io/Note-to-Map/`. If your repository has a different name, search `index.html` for `Note-to-Map` and change those four lines.
 
 ## Setup
 
 ### 1. Put the page on GitHub Pages
-1. Create a repository and upload `index.html` (and this README).
+1. Create a repository named `Note-to-Map` and upload everything in this folder, keeping the `assets` folder structure.
 2. Settings > Pages > Deploy from branch > `main` / root.
 3. Your site will be at `https://YOURNAME.github.io/REPO/`.
 
