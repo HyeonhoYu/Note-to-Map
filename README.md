@@ -18,6 +18,7 @@ In **Auto**, the page uses on-device AI if it is already installed, otherwise cl
 - `worker.js`: the Cloudflare Worker that keeps the Gemini API key secret (do not need to be in the repo, but it is safe to keep: it has no key in it)
 - `assets/frog/`: Frog Baby character images used around the page
 - `assets/fonts/`: Fredoka and Nunito fonts, self-hosted
+- `assets/js/html-to-image.js`: small MIT-licensed library used for Copy as image and Download as PNG
 - `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: browser tab icon, phone home-screen icon
 - `og-image.png`: the preview image shown when the link is shared (1200 x 630)
 
