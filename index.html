@@ -225,7 +225,7 @@ footer{padding:0 max(2.2vw,16px) calc(14px + env(safe-area-inset-bottom));positi
 {
 /* ===== Settings: paste your Cloudflare Worker URL here after deploying worker.js ===== */
 const CONFIG={
- CLOUD_URL:'',                 // e.g. 'https://notes-to-map.yourname.workers.dev'
+ CLOUD_URL:'https://note-to-map.hyeonhoyu.workers.dev',
  ACCESS_CODE_REQUIRED:false    // true if you set ACCESS_CODE on the Worker
 };
 const PAL=[['#cdeec3','#5fb35a'],['#c9ebe8','#3f9e98'],['#fbd3d8','#d4566a'],['#fde9a8','#d9a521'],['#d3e3fa','#5a8bd6'],['#e3d8f7','#8a6cd0'],['#fddcc2','#e2833f'],['#e5f0b5','#8fad2f']];
@@ -494,10 +494,18 @@ async function build(){
  finally{setBusy(false,d?`Ready (${used})`:'Ready');if(pending)build()}
 }
 
+let waitT=null;
+const WAIT_MS=2500; // gather notes typed in quick succession into one AI call
+function schedule(){
+ clearTimeout(waitT);
+ if(busy){pending=true;return}
+ $('stText').textContent='Waiting for more notes...';
+ waitT=setTimeout(()=>{waitT=null;build()},WAIT_MS);
+}
 function addNote(){
  const t=$('box').value.trim();if(!t){$('box').focus();return}
  if(S.demo){S.notes=[];S.data=null;S.demo=false;lastBuiltCount=0}
- S.notes.push(t);$('box').value='';autosize();renderNotes();save();build();
+ S.notes.push(t);$('box').value='';autosize();renderNotes();save();schedule();
 }
 function autosize(){const b=$('box');b.style.height='auto';b.style.height=Math.min(b.scrollHeight,140)+'px'}
 function toMarkdown(){const d=S.data;if(!d)return'';
@@ -508,9 +516,9 @@ $('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isCo
 $('box').addEventListener('input',autosize);
 if(matchMedia('(max-width:820px)').matches)$('box').placeholder='Type a note, press Enter';
 $('stop').onclick=()=>{ctl?.abort();pending=false};
-$('rebuild').onclick=()=>{lastBuiltCount=S.notes.length;build()};
+$('rebuild').onclick=()=>{clearTimeout(waitT);lastBuiltCount=S.notes.length;build()};
 $('clear').onclick=()=>{const c=$('clear');if(c.dataset.arm!=='1'){c.dataset.arm='1';c.textContent='Click again to clear';c.style.color='var(--berry)';setTimeout(()=>{c.dataset.arm='';c.textContent='Clear all';c.style.color=''},3000);return}
- ctl?.abort();S.notes=[];S.data=null;S.demo=false;lastBuiltCount=0;c.dataset.arm='';c.textContent='Clear all';c.style.color='';say('');renderAll();try{localStorage.removeItem('notemap.v1')}catch(e){};$('box').focus()};
+ clearTimeout(waitT);ctl?.abort();S.notes=[];S.data=null;S.demo=false;lastBuiltCount=0;c.dataset.arm='';c.textContent='Clear all';c.style.color='';say('');renderAll();try{localStorage.removeItem('notemap.v1')}catch(e){};$('box').focus()};
 $('toggleNotes').onclick=()=>{const o=$('notesList').classList.toggle('open');$('toggleNotes').textContent=o?'Hide notes':'Show notes'};
 $('notesList').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;S.demo=false;S.notes.splice(+i,1);lastBuiltCount=S.notes.length;renderNotes();save();build()});
 $('engine').onchange=()=>{S.engine=$('engine').value;save()};
