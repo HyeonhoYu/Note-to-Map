@@ -179,6 +179,75 @@ footer{padding:0 max(2.2vw,16px) calc(14px + env(safe-area-inset-bottom));positi
 .nd{cursor:pointer}.nd:hover rect,.nd:focus rect{stroke:#2f2622;stroke-width:2.5;stroke-dasharray:5 4}.nd:focus{outline:none}
 #nodeEdit{position:absolute;z-index:6;border:2px solid var(--leaf);border-radius:12px;padding:6px 10px;font:600 15px/1.3 var(--hd);background:#fff;color:#2f2622;box-shadow:0 8px 24px rgba(40,70,45,.22);resize:none;overflow:hidden}
 @media(max-width:1000px){.hint{display:none}}
+.hbtns{display:flex;gap:6px}
+.hbtn{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);min-height:40px;padding:0 14px;font-size:15px;color:var(--ink)}
+.hbtn.icon{padding:0;width:40px;justify-content:center}
+.hbtn:hover{background:var(--tint)}
+.linkbtn{background:none;border:0;padding:0;min-height:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;border-radius:4px}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.primary{background:var(--leaf);color:#fff;box-shadow:0 4px 12px rgba(60,140,60,.28)}
+.primary:hover{background:var(--leafd)}
+.primary.sm{min-height:36px;padding:0 14px;font-size:14px}
+dialog.dlg{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(20,40,25,.35);overflow:hidden}
+dialog.dlg.wide{width:min(820px,95vw)}
+dialog.dlg::backdrop{background:rgba(20,40,25,.38);backdrop-filter:blur(2px)}
+dialog.dlg[open]{display:flex;flex-direction:column;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.dlghead{display:flex;align-items:center;gap:10px;padding:16px 16px 14px 22px;border-bottom:1px solid var(--line)}
+.dlghead h2{font:700 21px/1.2 var(--hd);color:var(--brown);margin:0 auto 0 0}
+.dlglogo{width:38px;height:38px;border-radius:50%}
+.x{width:40px;padding:0;display:grid;place-items:center;color:var(--mut)}
+.x:hover{background:var(--tint);color:var(--ink)}
+.dlgbody{padding:18px 22px 20px;overflow:auto}
+.dlgfoot{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line);background:var(--tint)}
+.tiny{font-size:14px;color:var(--mut);margin:6px 0 0}
+.tiny a{color:var(--leafd);font-weight:700}
+ul.tiny{padding-left:20px}ul.tiny li{margin:4px 0}
+.set{padding:4px 0 16px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+.set:last-child{border:0;margin:0;padding-bottom:0}
+.set h3{font:600 17px/1.2 var(--hd);margin:0 0 8px;color:var(--ink)}
+.set h3 em{font:600 12px/1 var(--tx);font-style:normal;color:var(--mut);background:var(--tint);padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.set select,.set input{width:100%;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;background:var(--tint);font-size:16px;box-shadow:none}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap}.keyrow input{flex:1 1 220px;width:auto}
+#keyMsg.ok{color:var(--leafd);font-weight:700}#keyMsg.bad{color:var(--berry);font-weight:700}
+.mapitem{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;border:1px solid var(--line);margin-bottom:8px;background:var(--paper)}
+.mapitem.cur{border-color:var(--leaf);background:var(--tint)}
+.mapitem .open{flex:1;text-align:left;padding:4px 0;min-height:0;border-radius:8px;font-family:var(--tx)}
+.mapitem .open b{display:block;font:600 16px/1.25 var(--hd);color:var(--ink)}
+.mapitem .open small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.mapitem .del{min-height:34px;padding:0 12px;font-size:13px;color:var(--berry)}
+.mapitem .del.arm{background:var(--berry);color:#fff}
+.mapsempty{text-align:center;color:var(--mut);padding:20px 0}
+.tsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tstep{background:var(--tint);border-radius:18px;padding:14px;text-align:center}
+.tstep img{height:96px;width:auto;filter:drop-shadow(0 8px 10px rgba(40,80,40,.18))}
+.tstep b{display:block;font:600 17px/1.2 var(--hd);color:var(--brown);margin:6px 0 4px}
+.tstep p{margin:0;font-size:14px;color:var(--mut)}
+.th{font:600 17px/1.2 var(--hd);margin:0 0 10px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.tpl{text-align:left;border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:0;background:var(--paper);font-family:var(--tx);display:flex;gap:10px;align-items:flex-start}
+.tpl:hover{border-color:var(--leaf);background:var(--tint)}
+.tpl i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:5px}
+.tpl b{display:block;font:600 16px/1.2 var(--hd);color:var(--ink)}
+.tpl small{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-top:2px}
+#printArea{display:none}
+@media print{
+ @page{margin:16mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important;color:#2f2622;font-family:var(--tx)}
+ #printArea h2{font:700 28px/1.1 var(--hd);color:#5b3a29;margin:0 0 8px}
+ #printArea .sum{color:#7b6f68;margin:0 0 16px}
+ #printArea section{break-inside:avoid;padding:10px 14px;margin:0 0 10px;border-left:5px solid var(--c);background:#f4faf2;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea h3{font:600 17px/1.25 var(--hd);margin:0 0 4px}
+ #printArea p{margin:0 0 4px}
+ #printArea .pvis{break-before:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea .pvis.only{break-before:auto}
+ #printArea .pvis h2{margin-bottom:12px}
+ #printArea .pvis svg{width:100%;height:auto;max-height:240mm}
+ #printArea .sample{display:none}
+}
+@media(max-width:820px){.hbtn span{display:none}.hbtn{padding:0;width:40px;justify-content:center}.tsteps{grid-template-columns:minmax(0,1fr)}.tstep{display:grid;grid-template-columns:72px 1fr;text-align:left;gap:0 12px;align-items:center}.tstep img{height:72px;grid-row:span 2}.tstep b{margin:0}}
 @media(max-width:1340px){.pointer{display:none}}
 @media(max-width:820px){
  main{grid-template-columns:minmax(0,1fr);padding-bottom:10px}
@@ -186,7 +255,6 @@ footer{padding:0 max(2.2vw,16px) calc(14px + env(safe-area-inset-bottom));positi
  .tabs{display:inline-flex;order:3;width:100%;justify-content:center}
  .tabs button{flex:1}
  .brand p{display:none}.brand h1{font-size:22px}.brand img{width:38px;height:38px}
- .engine span{display:none}
  #toast{top:96px;bottom:auto;right:12px}#toast img{width:76px}#toast span{margin-bottom:40px}
  .tools{gap:2px}.tools button{padding:0 9px}
  #box{font-size:16px}
@@ -199,14 +267,19 @@ footer{padding:0 max(2.2vw,16px) calc(14px + env(safe-area-inset-bottom));positi
  <div class="brand"><img src="assets/logo.png" alt="Frog Baby"><div><h1>Notes to Map</h1><p>Rough notes in. A clean doc and a living map out.</p></div></div>
  <div class="pill" id="status" role="status"><span class="dot"></span><span id="stText">Ready</span></div>
  <button id="stop" hidden>Stop</button>
- <label class="engine"><span>Engine</span><select id="engine" aria-label="Engine"><option value="auto">Auto</option><option value="device">On-device AI</option><option value="cloud">Cloud AI</option><option value="basic">Basic (no AI)</option></select></label>
+ <nav class="hbtns" aria-label="Main">
+  <button class="hbtn" id="bMaps" title="My maps"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg><span>My maps</span></button>
+  <button class="hbtn" id="bNew" title="New map"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>New map</span></button>
+  <button class="hbtn icon" id="bSet" title="Settings" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="hbtn icon" id="bHelp" title="How to use" aria-label="How to use"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></button>
+ </nav>
  <div class="seg tabs" role="tablist"><button id="tDoc" aria-pressed="true">Document</button><button id="tVis" aria-pressed="false">Visual</button></div>
 </header>
 <main id="main" data-tab="doc">
  <section class="card" id="docCard">
   <div class="cardhead"><h2><i></i>Document<span class="hint">Click any text to edit</span></h2>
    <div class="menuwrap"><div class="split"><button class="ghost" id="copy" title="Copy with headings, colors and bullets">Copy</button><button class="ghost caret" data-menu="docMenu" aria-label="More ways to copy the document" aria-haspopup="menu" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div class="menu" id="docMenu" role="menu"><button role="menuitem" data-act="doc-rich">Copy with formatting<small>Paste into Word, Google Docs or email</small></button><button role="menuitem" data-act="doc-img">Copy as image<small>Looks exactly like the screen</small></button><button role="menuitem" data-act="doc-png">Download as PNG</button><button role="menuitem" data-act="doc-md">Copy as Markdown<small>Plain text</small></button></div></div></div>
+    <div class="menu" id="docMenu" role="menu"><button role="menuitem" data-act="doc-rich">Copy with formatting<small>Paste into Word, Google Docs or email</small></button><button role="menuitem" data-act="doc-img">Copy as image<small>Looks exactly like the screen</small></button><button role="menuitem" data-act="doc-png">Download as PNG</button><button role="menuitem" data-act="doc-md">Copy as Markdown<small>Plain text</small></button><hr><button role="menuitem" data-act="doc-docx">Download Word (.docx)<small>Document plus the current visual</small></button><button role="menuitem" data-act="doc-print">Print or save as PDF<small>Document plus the current visual</small></button></div></div></div>
   <div class="scroll"><div id="doc"></div></div>
   <div id="working"><img src="assets/frog/read.webp" alt=""><span id="workText">Organizing your notes...</span></div>
  </section>
@@ -214,7 +287,7 @@ footer{padding:0 max(2.2vw,16px) calc(14px + env(safe-area-inset-bottom));positi
   <div class="cardhead"><h2><i></i>Visual<span class="hint">Click to edit</span></h2>
    <div class="seg"><button id="vMap" aria-pressed="true">Mind map</button><button id="vInfo" aria-pressed="false">Infographic</button></div>
    <div class="menuwrap"><div class="split"><button class="ghost" id="copyVis" title="Copy the picture">Copy image</button><button class="ghost caret" data-menu="visMenu" aria-label="More ways to save the visual" aria-haspopup="menu" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div class="menu" id="visMenu" role="menu"><button role="menuitem" data-act="vis-img">Copy as image<small>Paste into slides, docs or chat</small></button><button role="menuitem" data-act="vis-png">Download as PNG</button></div></div>
+    <div class="menu" id="visMenu" role="menu"><button role="menuitem" data-act="vis-img">Copy as image<small>Paste into slides, docs or chat</small></button><button role="menuitem" data-act="vis-png">Download as PNG</button><button role="menuitem" data-act="vis-print">Print or save as PDF</button></div></div>
   </div>
   <div id="visBody">
    <div id="map"><svg id="svg" role="img" aria-label="Mind map of your notes"></svg></div>
@@ -233,15 +306,45 @@ footer{padding:0 max(2.2vw,16px) calc(14px + env(safe-area-inset-bottom));positi
   <div class="tools">
    <span id="count"></span>
    <span class="sp"></span>
-   <input id="code" type="password" placeholder="Class code" autocomplete="off" hidden aria-label="Class code">
    <button id="toggleNotes" type="button">Show notes</button>
    <button id="rebuild" type="button">Rebuild</button>
    <button id="clear" type="button">Clear all</button>
   </div>
   <div id="msg" role="status"><img id="msgImg" src="assets/frog/sleep.webp" alt=""><span id="msgText"></span></div>
  </div>
- <div class="credit">Free to use, no account needed. Made by Dr. Henry Yu. <a href="https://buymeacoffee.com/henryyu" target="_blank" rel="noopener">Buy me a coffee</a></div>
+ <div class="credit">Free to use, no account needed. Your notes stay in this browser. <button class="linkbtn" id="privLink" type="button">Privacy</button>. Made by Dr. Henry Yu. <a href="https://buymeacoffee.com/henryyu" target="_blank" rel="noopener">Buy me a coffee</a></div>
 </footer>
+<dialog class="dlg" id="mapsDlg" aria-labelledby="mapsT"><div class="dlghead"><h2 id="mapsT">My maps</h2><button class="primary sm" id="mapsNew" type="button">New map</button><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+ <div class="dlgbody"><div id="mapsList"></div><p class="tiny">Maps are saved only in this browser on this device.</p></div></dialog>
+<dialog class="dlg" id="setDlg" aria-labelledby="setT"><div class="dlghead"><h2 id="setT">Settings</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+ <div class="dlgbody">
+  <section class="set"><h3>AI engine</h3><select id="engine" aria-label="AI engine"><option value="auto">Auto (recommended)</option><option value="device">On-device AI</option><option value="cloud">Cloud AI</option><option value="basic">Basic (no AI)</option></select>
+   <p class="tiny">Auto tries your own key if you add one, then on-device AI if this computer has it, then the shared free cloud AI, and finally a simple outline.</p></section>
+  <section class="set" id="codeSet" hidden><h3>Class code</h3><input id="code" type="password" placeholder="Class code" autocomplete="off" aria-label="Class code"><p class="tiny">Ask your instructor for the code.</p></section>
+  <section class="set"><h3>Use your own free Gemini key <em>optional</em></h3>
+   <p class="tiny">The shared cloud AI has one daily limit for everyone. With your own free key you get your own limit, so it keeps working when the shared one is busy. Your key is stored only in this browser and sent only to Google.</p>
+   <div class="keyrow"><input id="ownKey" type="password" placeholder="Paste your Gemini API key" autocomplete="off" aria-label="Your Gemini API key"><button class="ghost" id="keySave" type="button">Save and test</button><button class="ghost" id="keyDel" type="button">Remove</button></div>
+   <p class="tiny" id="keyMsg" role="status"></p>
+   <p class="tiny"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key at Google AI Studio</a>. Use a personal Google account and do not turn on billing, so it always stays free.</p></section>
+  <section class="set" id="privacy"><h3>Privacy</h3><ul class="tiny">
+   <li>Your notes and maps are saved only in this browser. Nothing is stored on our server.</li>
+   <li>Cloud AI and your own key send your notes to Google Gemini to organize them. On the free tier, Google may use that content to improve its products. Do not type personal or sensitive information, such as student names, grades or health details.</li>
+   <li>On-device AI and Basic mode never send your notes anywhere.</li>
+   <li>Clearing your browser data deletes your maps. Use Copy, Download Word or Print to keep a copy.</li></ul></section>
+ </div></dialog>
+<dialog class="dlg wide" id="tourDlg" aria-labelledby="tourT"><div class="dlghead"><img src="assets/logo.png" alt="" class="dlglogo"><h2 id="tourT">Welcome to Notes to Map</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+ <div class="dlgbody">
+  <div class="tsteps">
+   <div class="tstep"><img src="assets/frog/point.webp" alt=""><b>Type rough notes</b><p>One idea at a time in the box at the bottom. Short and messy is fine.</p></div>
+   <div class="tstep"><img src="assets/frog/read.webp" alt=""><b>Watch it organize</b><p>A clean document grows on the left, and a mind map or infographic on the right.</p></div>
+   <div class="tstep"><img src="assets/frog/clap.webp" alt=""><b>Edit and share</b><p>Click any text to fix it. Copy, download Word or PNG, or print to PDF.</p></div>
+  </div>
+  <h3 class="th">Start from a template</h3>
+  <div class="tpls" id="tpls"></div>
+  <p class="tiny">Your maps stay in this browser. <button class="linkbtn" type="button" data-open="setDlg">Privacy and settings</button></p>
+ </div>
+ <div class="dlgfoot"><button class="ghost" data-close type="button">Look at the sample first</button><button class="primary" id="startBlank" type="button" autofocus>Start a blank map</button></div></dialog>
+<div id="printArea" aria-hidden="true"></div>
 <div id="toast" aria-hidden="true"><img src="assets/frog/jump.webp" alt=""><span>Updated!</span></div>
 <script>
 {
@@ -274,11 +377,31 @@ compare:{left:{title:"AI-drafted plan",items:["Fast first draft","Needs fact che
 changed:[]};
 
 
-let S={notes:[],data:null,demo:true,view:'map',engine:'auto',code:'',edits:[]};
-try{const s=JSON.parse(localStorage.getItem('notemap.v1')||'null');if(s&&s.data)S=Object.assign(S,s,{demo:false})}catch(e){}
+/* ---------- Storage: several maps per browser, plus preferences ---------- */
+const STORE='notemap.maps.v2',PREFS='notemap.prefs';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let P={engine:'auto',ownKey:'',seenTour:false,seenPrivacy:false};
+try{Object.assign(P,JSON.parse(localStorage.getItem(PREFS)||'{}'))}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem(PREFS,JSON.stringify(P))}catch(e){}};
+let M={current:null,maps:[]};
+try{const m=JSON.parse(localStorage.getItem(STORE)||'null');if(m&&Array.isArray(m.maps))M=m}catch(e){}
+if(!M.maps.length){try{const o=JSON.parse(localStorage.getItem('notemap.v1')||'null');if(o&&(o.data||arr(o.notes).length)){const id=uid();M.maps.push({id,created:Date.now(),updated:Date.now(),title:o.data?.title||'',notes:arr(o.notes),data:o.data||null,edits:arr(o.edits),view:o.view||'map'});M.current=id;if(o.engine)P.engine=o.engine;savePrefs()}}catch(e){}}
+let storeWarned=false;
+const saveStore=()=>{try{localStorage.setItem(STORE,JSON.stringify(M))}catch(e){if(!storeWarned){storeWarned=true;say('This browser could not save your map. Its storage may be full. Delete old maps in My maps.','err')}}};
+let S={notes:[],data:null,demo:true,view:'map',engine:P.engine,code:'',edits:[],id:null};
 try{S.code=localStorage.getItem('notemap.code')||''}catch(e){}
-if(!S.data&&!S.notes.length){S.notes=DEMO_NOTES.slice();S.data=DEMO;S.demo=true}
-const save=()=>{try{if(!S.demo)localStorage.setItem('notemap.v1',JSON.stringify({notes:S.notes,data:S.data,view:S.view,engine:S.engine,edits:S.edits}))}catch(e){}};
+function loadMap(m){Object.assign(S,{notes:arr(m.notes).slice(),data:m.data||null,edits:arr(m.edits),view:m.view||S.view||'map',demo:false,id:m.id})}
+{const cur=M.maps.find(x=>x.id===M.current)||M.maps.slice().sort((a,b)=>b.updated-a.updated)[0];
+ if(cur){loadMap(cur);M.current=cur.id}else{S.notes=DEMO_NOTES.slice();S.data=DEMO;S.demo=true}}
+function save(){
+ if(S.demo)return;
+ const empty=!S.notes.length&&!S.data;
+ let m=M.maps.find(x=>x.id===S.id);
+ if(empty){if(m){M.maps=M.maps.filter(x=>x!==m)}S.id=null;M.current=null;saveStore();return}
+ if(!m){S.id=uid();m={id:S.id,created:Date.now()};M.maps.unshift(m)}
+ Object.assign(m,{notes:S.notes,data:S.data,edits:S.edits,view:S.view,updated:Date.now(),title:S.data?.title||S.notes[0]||'Untitled map'});
+ M.current=S.id;saveStore();
+}
 
 let busy=false,pending=false,ctl=null,lastBuiltCount=S.notes.length,lmBase=null,cloudOutUntil=0;
 const palOf=sid=>{const b=arr(S.data?.mindmap?.branches);let i=b.findIndex(x=>x.sid===sid);if(i<0)i=arr(S.data?.sections).findIndex(x=>x.id===sid);return PAL[Math.max(0,i)%PAL.length]};
@@ -430,7 +553,7 @@ function renderView(){
  $('map').hidden=S.view!=='map';$('info').hidden=S.view!=='info';
  if(S.view==='map')renderMap();else renderInfo();
 }
-function renderAll(){renderDoc();renderNotes();renderView();$('engine').value=S.engine;$('code').hidden=!CONFIG.ACCESS_CODE_REQUIRED;$('code').value=S.code}
+function renderAll(){renderDoc();renderNotes();renderView();$('engine').value=S.engine;$('codeSet').hidden=!CONFIG.ACCESS_CODE_REQUIRED;$('code').value=S.code}
 
 function setBusy(b,t){busy=b;document.body.classList.toggle('busy',b);$('stText').textContent=t||(b?'Organizing...':'Ready');if(b)$('workText').textContent=t||'Organizing your notes...';$('stop').hidden=!b;$('rebuild').disabled=b}
 const FROGS={sleep:'assets/frog/sleep.webp',pray:'assets/frog/pray.webp',point:'assets/frog/point.webp'};
@@ -472,6 +595,29 @@ async function runCloud(signal){
  if(r.status===429){cloudOutUntil=Date.now()+10*60*1000;throw{code:'quota'}}
  if(!r.ok)throw{code:'cloud_error'};
  return await r.json();
+}
+
+/* ---------- Engine 2b: the visitor's own free Gemini key, called straight from the browser ---------- */
+const OWN_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-2.5-flash-lite','gemini-2.5-flash'];
+async function runOwn(signal){
+ if(!P.ownKey)throw{code:'nokey'};
+ setBusy(true,'Organizing with your Gemini key...');
+ let quota=false;
+ for(const model of OWN_MODELS){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':P.ownKey},
+   body:JSON.stringify({contents:[{role:'user',parts:[{text:buildPrompt()}]}],generationConfig:{responseMimeType:'application/json',temperature:0.4,maxOutputTokens:4096}})});
+  if(r.status===429){quota=true;continue}
+  if(r.status===404)continue;
+  if(r.status===400||r.status===401||r.status===403){const t=await r.text();if(/api key|API_KEY|permission|unauth/i.test(t))throw{code:'badkey'};continue}
+  if(!r.ok)continue;
+  const j=await r.json();const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');
+  try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){continue}
+ }
+ throw{code:quota?'quota':'own_error'};
+}
+async function testKey(k){
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':k}});
+ return r.ok;
 }
 
 /* ---------- Engine 3: Basic mode, no AI, always free ---------- */
@@ -516,7 +662,7 @@ function tidy(d){
 }
 
 function buildPrompt(){
- const prev=S.data&&!S.demo?JSON.stringify({title:S.data.title,sections:arr(S.data.sections).map(s=>({id:s.id,heading:s.heading})),branches:arr(S.data.mindmap?.branches).map(b=>({sid:b.sid,label:b.label}))}):'none';
+ const ps=prevStructure(),prev=ps?JSON.stringify(ps):'none';
  const newFrom=Math.min(lastBuiltCount,S.notes.length);
  const notes=S.notes.map((n,i)=>`${i+1}.${i>=newFrom?' [NEW]':''} ${n}`).join('\n');
  return `You turn a person's rough, running notes into a clean, well organized document and a visual summary.
@@ -528,6 +674,7 @@ Rules:
 - Each section: heading, a 1 to 3 sentence paragraph, and 0 to 6 short bullets.
 - mindmap: center is a 1 to 5 word topic. One branch per section (sid = that section's id), branch label 1 to 4 words, 1 to 5 children of at most 6 words each.
 - infographic.headline: one sentence takeaway. stats: only real numbers that appear in the notes, else []. steps: only if the notes describe a sequence or process (2 to 6 short steps), else []. compare: only if the notes contrast two things, else null.
+- If PREVIOUS STRUCTURE lists keep_exact_wording_edited_by_person, the person wrote those phrases by hand: reuse them exactly where they fit.
 - Never use the characters "—" or emoji.
 Reply with only JSON of this shape:
 {"title":"","summary":"","sections":[{"id":"s1","heading":"","paragraph":"","bullets":[""]}],"mindmap":{"center":"","branches":[{"sid":"s1","label":"","children":[""]}]},"infographic":{"headline":"","stats":[{"value":"","label":""}],"steps":[""],"compare":{"left":{"title":"","items":[""]},"right":{"title":"","items":[""]}}},"changed":["s1"]}
@@ -539,23 +686,28 @@ ${notes}`;
 }
 
 
-async function build(){
+let lastSig='';
+const sigNow=()=>JSON.stringify([S.notes,arr(S.edits).length]);
+async function build(force){
  if(!S.notes.length){S.data=null;renderAll();save();return}
  if(busy){pending=true;return}
+ if(!force&&S.data&&sigNow()===lastSig){setBusy(false,'Ready');return}
  say('');setBusy(true);pending=false;
  ctl=new AbortController();const signal=ctl.signal,count=S.notes.length,want=S.engine;
  const notes=[];let used='Basic mode',d=null;
  try{
-  const order=want==='basic'?[]:want==='cloud'?['cloud']:want==='device'?['device','cloud']:
-   ((!hasKo()&&await deviceStatus()==='available')?['device','cloud']:['cloud']);
+  const own=P.ownKey&&want!=='basic'&&want!=='device'?['own']:[];
+  const order=want==='basic'?[]:own.concat(want==='cloud'?['cloud']:want==='device'?['device','cloud']:
+   ((!hasKo()&&await deviceStatus()==='available')?['device','cloud']:['cloud']));
   for(const eng of order){
-   try{d=tidy(eng==='device'?await runDevice(signal):await runCloud(signal));used=eng==='device'?'On-device AI':'Cloud AI';break}
+   try{d=tidy(eng==='device'?await runDevice(signal):eng==='own'?await runOwn(signal):await runCloud(signal));used=eng==='device'?'On-device AI':eng==='own'?'Your Gemini key':'Cloud AI';break}
    catch(e){
     if(signal.aborted)throw{code:'cancelled'};
     const c=e&&e.code;
     if(eng==='device'&&want==='device')notes.push(c==='device_unavailable'?'On-device AI is not available on this computer (it needs desktop Chrome with enough memory).':'On-device AI could not finish.');
+    if(eng==='own')notes.push(c==='badkey'?'Your Gemini key did not work, so the shared AI was used. Check the key in Settings.':'Your Gemini key reached its free limit for now, so the shared AI was used.');
     if(eng==='cloud'){
-     if(c==='code')notes.push('Cloud AI needs the class code. Type it next to Show notes.');
+     if(c==='code')notes.push('Cloud AI needs the class code. Add it in Settings.');
      else if(c==='quota')notes.push('Frog Baby is resting: the free cloud AI limit is used up for now. Try again later.');
      else if(c==='cloud_off'){if(want==='cloud')notes.push('Cloud AI is not set up on this site yet.')}
      else notes.push('Cloud AI did not respond.');
@@ -563,7 +715,8 @@ async function build(){
    }
   }
   if(!d)d=runBasic();
-  S.data=applyEdits(d);lastBuiltCount=count;renderAll();save();celebrate();
+  S.data=applyEdits(d);lastBuiltCount=count;lastSig=sigNow();renderAll();save();celebrate();
+  if((used==='Cloud AI'||used==='Your Gemini key')&&!P.seenPrivacy){P.seenPrivacy=true;savePrefs();notes.push('Heads up: AI mode sends your notes to Google to organize them, so avoid personal or sensitive information. Details are under Privacy at the bottom.')}
   if(used==='Basic mode'&&want!=='basic')notes.push('Showing a simple automatic outline instead of an AI rewrite.');
   say(notes.join(' '));
  }catch(e){if(!(e&&e.code==='cancelled'))say('Something went wrong. Press Rebuild to try again.','err')}
@@ -592,12 +745,12 @@ $('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isCo
 $('box').addEventListener('input',autosize);
 if(matchMedia('(max-width:820px)').matches)$('box').placeholder='Type a note, press Enter';
 $('stop').onclick=()=>{ctl?.abort();pending=false};
-$('rebuild').onclick=()=>{clearTimeout(waitT);lastBuiltCount=S.notes.length;build()};
+$('rebuild').onclick=()=>{clearTimeout(waitT);lastBuiltCount=S.notes.length;build(true)};
 $('clear').onclick=()=>{const c=$('clear');if(c.dataset.arm!=='1'){c.dataset.arm='1';c.textContent='Click again to clear';c.style.color='var(--berry)';setTimeout(()=>{c.dataset.arm='';c.textContent='Clear all';c.style.color=''},3000);return}
- clearTimeout(waitT);ctl?.abort();S.notes=[];S.data=null;S.demo=false;S.edits=[];lastBuiltCount=0;c.dataset.arm='';c.textContent='Clear all';c.style.color='';say('');renderAll();try{localStorage.removeItem('notemap.v1')}catch(e){};$('box').focus()};
+ clearTimeout(waitT);ctl?.abort();S.notes=[];S.data=null;S.demo=false;S.edits=[];lastBuiltCount=0;lastSig='';c.dataset.arm='';c.textContent='Clear all';c.style.color='';say('');save();renderAll();$('box').focus()};
 $('toggleNotes').onclick=()=>{const o=$('notesList').classList.toggle('open');$('toggleNotes').textContent=o?'Hide notes':'Show notes'};
 $('notesList').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;S.demo=false;S.notes.splice(+i,1);lastBuiltCount=S.notes.length;renderNotes();save();build()});
-$('engine').onchange=()=>{S.engine=$('engine').value;save()};
+$('engine').onchange=()=>{S.engine=P.engine=$('engine').value;savePrefs()};
 $('code').onchange=()=>{S.code=$('code').value.trim();try{localStorage.setItem('notemap.code',S.code)}catch(e){}};
 $('vMap').onclick=()=>{S.view='map';renderView();save()};
 $('vInfo').onclick=()=>{S.view='info';renderView();save()};
@@ -645,11 +798,98 @@ document.querySelectorAll('.caret').forEach(c=>c.addEventListener('click',e=>{e.
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 document.querySelectorAll('.menu [data-act]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act,main=b.closest('.menuwrap').querySelector('.split .ghost');closeMenus();
- ({'doc-rich':()=>copyRich(main),'doc-img':()=>copyImage('doc',main),'doc-png':()=>savePng('doc',main),'doc-md':()=>copyMd(main),'vis-img':()=>copyImage('vis',main),'vis-png':()=>savePng('vis',main)})[a]()}));
+ ({'doc-rich':()=>copyRich(main),'doc-img':()=>copyImage('doc',main),'doc-png':()=>savePng('doc',main),'doc-md':()=>copyMd(main),'vis-img':()=>copyImage('vis',main),'vis-png':()=>savePng('vis',main)})[a]?.()}));
 $('copy').onclick=()=>copyRich($('copy'));
 $('copyVis').onclick=()=>copyImage('vis',$('copyVis'));
+/* ---------- Dialogs ---------- */
+const openDlg=id=>{closeMenus();const d=$(id);if(!d.open)d.showModal()};
+document.querySelectorAll('dialog.dlg').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){b.closest('dialog')?.close();openDlg(b.dataset.open)}});
+
+/* ---------- My maps ---------- */
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' hour'+(h>1?'s':'')+' ago';const d=Math.round(h/24);return d<30?d+' day'+(d>1?'s':'')+' ago':new Date(t).toLocaleDateString()};
+function renderMaps(){
+ const list=M.maps.slice().sort((a,b)=>(b.updated||0)-(a.updated||0));
+ $('mapsList').innerHTML=list.length?list.map(m=>`<div class="mapitem${m.id===S.id?' cur':''}"><button class="open" type="button" data-id="${esc(m.id)}"><b>${esc(m.title||'Untitled map')}</b><small>${arr(m.notes).length} note${arr(m.notes).length===1?'':'s'}, ${ago(m.updated||m.created)}${m.id===S.id?', open now':''}</small></button><button class="del" type="button" data-del="${esc(m.id)}" aria-label="Delete ${esc(m.title||'map')}">Delete</button></div>`).join(''):'<p class="mapsempty">No saved maps yet. Add a note and it is saved here automatically.</p>';
+}
+function stopWork(){clearTimeout(waitT);ctl?.abort();pending=false}
+function openMap(id){const m=M.maps.find(x=>x.id===id);if(!m)return;stopWork();loadMap(m);M.current=id;saveStore();lastBuiltCount=S.notes.length;lastSig=sigNow();say('');renderAll()}
+function newMap(){stopWork();Object.assign(S,{notes:[],data:null,edits:[],demo:false,id:null});M.current=null;saveStore();lastBuiltCount=0;lastSig='';say('');renderAll();tab('doc');setTimeout(()=>$('box').focus(),50)}
+$('mapsList').addEventListener('click',e=>{const o=e.target.closest('.open'),d=e.target.closest('.del');
+ if(o){openMap(o.dataset.id);$('mapsDlg').close()}
+ if(d){if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='Delete?';setTimeout(()=>{d.classList.remove('arm');d.textContent='Delete'},3000);return}
+  const id=d.dataset.del;M.maps=M.maps.filter(x=>x.id!==id);if(id===S.id){const next=M.maps.slice().sort((a,b)=>b.updated-a.updated)[0];if(next)openMap(next.id);else newMap()}saveStore();renderMaps()}});
+$('bMaps').onclick=()=>{renderMaps();openDlg('mapsDlg')};
+$('mapsNew').onclick=()=>{$('mapsDlg').close();newMap()};
+$('bNew').onclick=newMap;
+
+/* ---------- Settings and own key ---------- */
+$('bSet').onclick=()=>{$('ownKey').value=P.ownKey||'';$('keyMsg').textContent=P.ownKey?'A key is saved in this browser.':'';$('keyMsg').className='tiny';openDlg('setDlg')};
+$('privLink').onclick=()=>{$('bSet').click();setTimeout(()=>$('privacy').scrollIntoView({block:'start'}),60)};
+$('keySave').onclick=async()=>{const k=$('ownKey').value.trim(),m=$('keyMsg');if(!k){m.textContent='Paste a key first.';m.className='tiny bad';return}
+ m.textContent='Testing your key...';m.className='tiny';
+ try{if(await testKey(k)){P.ownKey=k;savePrefs();m.textContent='It works. Your key is saved in this browser and will be used first.';m.className='tiny ok';lastSig=''}else{m.textContent='Google did not accept this key. Check that you copied all of it.';m.className='tiny bad'}}
+ catch(e){m.textContent='Could not reach Google to test the key. Check your connection and try again.';m.className='tiny bad'}};
+$('keyDel').onclick=()=>{P.ownKey='';savePrefs();$('ownKey').value='';$('keyMsg').textContent='Removed. The shared cloud AI will be used.';$('keyMsg').className='tiny'};
+
+/* ---------- Welcome tour and templates ---------- */
+const TEMPLATES=[
+ {name:'Class brainstorm',desc:'Ideas, concerns and next steps',notes:['Topic: how can we reduce food waste in our cafeteria','idea: compost bins next to the trash cans','idea: smaller portions for side dishes','idea: a share table for unopened snacks','concern: who empties the compost bins','next step: survey students this week']},
+ {name:'Meeting notes',desc:'Decisions, action items, questions',notes:['Grade level team meeting, Monday','decision: field trip moved to May 12','action: Ms. Lee books the bus','action: send permission slips home by April 20','question: do we need more chaperones','next meeting: April 22 after school']},
+ {name:'Lecture notes',desc:'Key ideas from a class or talk',notes:['Photosynthesis lecture','plants make glucose from carbon dioxide and water using light','happens in chloroplasts; chlorophyll absorbs light','two stages: light reactions vs Calvin cycle','oxygen is released as a byproduct','why it matters: food chains start here']},
+ {name:'Lesson plan idea',desc:'Objective, activities, assessment',notes:['3rd grade fractions lesson, 45 minutes','objective: compare fractions with the same denominator','step 1 warm up with a pizza slice picture','step 2 fraction strips activity in pairs','step 3 exit ticket with 3 comparison questions','materials: fraction strips, pizza image, exit tickets']},
+ {name:'Reading response',desc:'Characters, theme, questions',notes:['Book: Charlotte\'s Web','main characters: Wilbur, Charlotte, Fern, Templeton','theme: friendship and loyalty','favorite part: Charlotte writes Some Pig in her web','question: why does Templeton help in the end','connection: a time a friend stood up for me']},
+ {name:'Project plan',desc:'Goals, tasks, timeline',notes:['Project: class garden this spring','goal: every student grows one vegetable','task: order seeds and soil by March 1','task: build two raised beds with parent volunteers','timeline: plant in April, harvest in June','budget about 300 dollars from the PTA']}];
+$('tpls').innerHTML=TEMPLATES.map((t,i)=>`<button class="tpl" type="button" data-t="${i}"><i style="background:${PAL[i%PAL.length][1]}"></i><span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></span></button>`).join('');
+$('tpls').addEventListener('click',e=>{const b=e.target.closest('.tpl');if(!b)return;const t=TEMPLATES[+b.dataset.t];$('tourDlg').close();newMap();S.notes=t.notes.slice();renderNotes();save();build(true)});
+$('startBlank').onclick=()=>{$('tourDlg').close();newMap()};
+$('bHelp').onclick=()=>openDlg('tourDlg');
+
+/* ---------- Word and print export ---------- */
+const scripts={};
+const loadScript=(src,glob)=>scripts[src]||(scripts[src]=new Promise((ok,no)=>{if(window[glob])return ok(window[glob]);const sc=document.createElement('script');sc.src=src;sc.onload=()=>ok(window[glob]);sc.onerror=()=>{delete scripts[src];no(new Error('load'))};document.head.appendChild(sc)}));
+async function downloadDocx(btn){
+ if(!S.data)return flash(btn,'Nothing yet',false);
+ flash(btn,'Making Word file...');
+ try{
+  const D=await loadScript('assets/js/docx.min.js','docx');
+  const {Document,Packer,Paragraph,TextRun,ImageRun,BorderStyle,ShadingType}=D,d=S.data,kids=[];
+  const run=(text,o={})=>new TextRun({text:String(text||''),font:'Arial',size:22,...o});
+  kids.push(new Paragraph({children:[run(d.title,{bold:true,size:44,color:'5B3A29'})],spacing:{after:120}}));
+  if(d.summary)kids.push(new Paragraph({children:[run(d.summary,{color:'7B6F68',size:24})],spacing:{after:240}}));
+  arr(d.sections).forEach(s=>{const c=palOf(s.id)[1].slice(1).toUpperCase();
+   const look={border:{left:{style:BorderStyle.SINGLE,size:36,color:c,space:10}},shading:{type:ShadingType.CLEAR,fill:'F4FAF2',color:'auto'}};
+   kids.push(new Paragraph({...look,children:[run(s.heading,{bold:true,size:28,color:'2F2622'})],spacing:{before:240,after:60}}));
+   if(s.paragraph)kids.push(new Paragraph({...look,children:[run(s.paragraph)],spacing:{after:60}}));
+   arr(s.bullets).forEach(b=>kids.push(new Paragraph({...look,bullet:{level:0},children:[run(b)]})));
+  });
+  try{const blob=await snap('vis');const bmp=await createImageBitmap(blob);let w=620,h=Math.round(bmp.height*w/bmp.width);if(h>820){w=Math.round(w*820/h);h=820}
+   kids.push(new Paragraph({pageBreakBefore:true,children:[run(S.view==='map'?'Mind map':'Infographic',{bold:true,size:32,color:'5B3A29'})],spacing:{after:160}}));
+   kids.push(new Paragraph({children:[new ImageRun({type:'png',data:await blob.arrayBuffer(),transformation:{width:w,height:h}})]}))}catch(e){}
+  const out=await Packer.toBlob(new Document({creator:'Notes to Map',title:d.title||'Notes to Map',sections:[{children:kids}]}));
+  download(out,slug()+'.docx');flash(btn,'Downloaded');
+ }catch(e){flash(btn,'Failed',false)}
+}
+function printOut(kind,btn){
+ if(!S.data)return flash(btn,'Nothing yet',false);
+ const pa=$('printArea');let html='';
+ if(kind==='doc')html+=`<div class="pdoc">${$('doc').innerHTML}</div>`;
+ const vtitle=S.view==='map'?'Mind map':'Infographic';
+ let vis='';
+ if(S.view==='map'){if(!$('svg').innerHTML)renderMap();vis=$('svg').outerHTML.replace(/ id="svg"/,'')}
+ else{if(!$('infoInner'))renderInfo();vis=$('infoInner')?.outerHTML.replace(/ id="infoInner"/,'')||''}
+ html+=`<div class="pvis${kind==='doc'?'':' only'}"><h2>${esc(vtitle)}: ${esc(S.data.title||'')}</h2>${vis}</div>`;
+ pa.innerHTML=html;pa.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
+ const done=()=>{pa.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+ setTimeout(()=>window.print(),60);
+}
+document.querySelectorAll('.menu [data-act]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act,main=b.closest('.menuwrap').querySelector('.split .ghost');
+ ({'doc-docx':()=>downloadDocx(main),'doc-print':()=>printOut('doc',main),'vis-print':()=>printOut('vis',main)})[a]?.()}));
+
 document.fonts?.ready.then(()=>renderView());
 renderAll();
+lastSig=S.demo?'':sigNow();
+if(!P.seenTour){P.seenTour=true;savePrefs();setTimeout(()=>openDlg('tourDlg'),400)}
 }
 </script>
 </body>

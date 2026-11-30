@@ -19,6 +19,7 @@ In **Auto**, the page uses on-device AI if it is already installed, otherwise cl
 - `assets/frog/`: Frog Baby character images used around the page
 - `assets/fonts/`: Fredoka and Nunito fonts, self-hosted
 - `assets/js/html-to-image.js`: small MIT-licensed library used for Copy as image and Download as PNG
+- `assets/js/docx.min.js`: MIT-licensed library used for Download Word (.docx), loaded only when someone clicks it
 - `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: browser tab icon, phone home-screen icon
 - `og-image.png`: the preview image shown when the link is shared (1200 x 630)
 
@@ -60,6 +61,17 @@ const CONFIG={
 ```
 
 Commit, wait a minute for Pages to update, and you are done.
+
+## Features
+
+- Several maps per browser (My maps), a welcome tour with templates, click-to-edit text with autosave
+- Copy with formatting, copy as image, PNG, Word (.docx), print or save as PDF
+- Visitors can add their own free Gemini key in Settings. It is stored only in their browser and sent only to Google, so heavy users do not use up the shared limit.
+- Notes typed in quick succession are sent as one request, and unchanged notes are never sent twice.
+
+## Updating the Worker
+
+When `worker.js` changes, open the Worker in Cloudflare, click Edit code, replace everything with the new file and click Deploy. Your secrets stay as they are. The current version tries several Gemini models in turn (each has its own free limit) and can also use a free Groq key if you add `GROQ_API_KEY`.
 
 ## Safety and privacy
 
